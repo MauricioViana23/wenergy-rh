@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>W-Energy — Candidatura Técnica</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
+
+:root {
+  --blue: #1068A8;
+  --blue-d: #0A4A7A;
+  --blue-l: #EEF4FB;
+  --yellow: #E8A020;
+  --yellow-l: #FFF8EC;
+  --green: #1B7A3A;
+  --green-l: #E8F5EE;
+  --red: #B71C1C;
+  --red-l: #FFF0EE;
+  --orange: #E67E22;
+  --dark: #0D1F2D;
+  --gray: #64748B;
+  --border: #E2ECF4;
+  --bg: #F0F6FB;
+  --white: #FFFFFF;
+  --font: 'DM Sans', sans-serif;
+  --mono: 'DM Mono', monospace;
+  --radius: 12px;
+  --shadow: 0 2px 20px rgba(16,104,168,0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font); background: var(--bg); color: var(--dark); min-height: 100vh; }
+
+/* ── VIEWS ── */
+.view { display: none; }
+.view.active { display: block; }
+
+/* ── FORM VIEW ── */
+#form-view { padding: 2rem 1rem 5rem; }
+
+.page-header {
+  max-width: 680px; margin: 0 auto 1.5rem;
+  background: var(--blue); border-radius: 16px;
+  overflow: hidden; position: relative;
+}
+.page-header::after {
+  content: ''; position: absolute;
+  top: -60px; right: -60px;
+  width: 220px; height: 220px; border-radius: 50%;
+  background: var(--yellow); opacity: 0.12;
+  pointer-events: none;
+}
+.ph-logo-bar {
+  background: #fff; padding: 1rem 1.75rem;
+  border-bottom: 3px solid var(--yellow);
+}
+.ph-logo-bar img { height: 44px; display: block; }
+.ph-body { padding: 1.5rem 1.75rem 1.75rem; position: relative; z-index: 1; }
+.ph-label { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.6); font-family: var(--mono); margin-bottom: 6px; }
+.ph-title { font-size: 22px; font-weight: 700; color: #fff; line-height: 1.2; margin-bottom: 6px; }
+.ph-sub { font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.5; }
+.ph-warn { margin-top: 1rem; background: rgba(232,160,32,0.15); border: 1px solid rgba(232,160,32,0.4); border-radius: 8px; padding: 0.6rem 0.9rem; font-size: 12px; color: #FFE08A; line-height: 1.5; }
+
+.form-body { max-width: 680px; margin: 0 auto; }
+
+.block { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 0.75rem; box-shadow: var(--shadow); }
+.block-head { display: flex; align-items: center; gap: 10px; margin-bottom: 1.25rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+.block-num { width: 28px; height: 28px; background: var(--blue); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; flex-shrink: 0; font-family: var(--mono); }
+.block-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.09em; color: var(--gray); }
+
+.field { margin-bottom: 1rem; }
+.field:last-child { margin-bottom: 0; }
+label.lbl { display: block; font-size: 11px; font-weight: 600; color: var(--gray); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 5px; }
+.req::after { content: ' *'; color: var(--yellow); }
+
+input[type=text], input[type=tel], input[type=number], select, textarea {
+  width: 100%; padding: 10px 12px; font-size: 14px; font-family: var(--font);
+  border: 1.5px solid var(--border); border-radius: 8px;
+  background: var(--bg); color: var(--dark); outline: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--blue); background: #fff; }
+textarea { resize: vertical; line-height: 1.6; }
+
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+
+.check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+.check-item { display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; padding: 6px 10px; border: 1.5px solid var(--border); border-radius: 8px; transition: all 0.15s; }
+.check-item:hover { border-color: var(--blue); background: var(--blue-l); }
+.check-item input { accent-color: var(--blue); flex-shrink: 0; }
+
+.radio-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.radio-pill { display: flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; padding: 6px 14px; border: 1.5px solid var(--border); border-radius: 20px; transition: all 0.15s; }
+.radio-pill:hover { border-color: var(--blue); }
+.radio-pill input { accent-color: var(--blue); }
+
+.hint { font-size: 11px; color: var(--gray); margin-top: 4px; font-style: italic; }
+.divider { height: 1px; background: var(--border); margin: 1rem 0; }
+.elim-alert { background: var(--red-l); border: 1px solid #FFCDD2; border-radius: 8px; padding: 0.75rem 1rem; margin-bottom: 1.25rem; font-size: 12px; color: var(--red); line-height: 1.6; }
+
+.submit-wrap { max-width: 680px; margin: 1.5rem auto 0; }
+.submit-btn { width: 100%; background: var(--yellow); color: #fff; border: none; border-radius: var(--radius); padding: 15px; font-size: 15px; font-weight: 700; font-family: var(--font); cursor: pointer; transition: background 0.2s; text-transform: uppercase; letter-spacing: 0.05em; }
+.submit-btn:hover { background: #C07A10; }
+.submit-note { text-align: center; font-size: 11px; color: var(--gray); margin-top: 8px; }
+
+/* ── SUCCESS VIEW ── */
+#success-view { min-height: 100vh; display: none; align-items: center; justify-content: center; padding: 2rem; }
+#success-view.active { display: flex; }
+.success-card { background: var(--white); border-radius: 16px; padding: 3rem 2rem; max-width: 480px; width: 100%; text-align: center; box-shadow: var(--shadow); }
+.success-icon { font-size: 52px; margin-bottom: 1rem; }
+.success-title { font-size: 22px; font-weight: 700; color: var(--blue); margin-bottom: 8px; }
+.success-sub { font-size: 14px; color: var(--gray); line-height: 1.6; margin-bottom: 1.5rem; }
+.success-id { font-family: var(--mono); font-size: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px 16px; display: inline-block; color: var(--gray); margin-bottom: 1.5rem; }
+.print-btn { width: 100%; background: var(--blue); color: #fff; border: none; border-radius: var(--radius); padding: 14px; font-size: 14px; font-weight: 700; font-family: var(--font); cursor: pointer; margin-bottom: 10px; }
+.print-btn:hover { background: var(--blue-d); }
+.gestor-link { font-size: 12px; color: var(--gray); cursor: pointer; text-decoration: underline; margin-top: 8px; display: block; }
+
+/* ── GESTOR VIEW ── */
+#gestor-view { display: none; min-height: 100vh; }
+#gestor-view.active { display: block; }
+
+.gestor-header {
+  background: var(--dark); padding: 1rem 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 100;
+}
+.gestor-header-left { display: flex; align-items: center; gap: 12px; }
+.gestor-logo { font-size: 16px; font-weight: 700; color: #fff; font-family: var(--mono); letter-spacing: 0.05em; }
+.gestor-badge { background: var(--yellow); color: #fff; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.08em; }
+.gestor-back { font-size: 12px; color: rgba(255,255,255,0.5); cursor: pointer; }
+.gestor-back:hover { color: #fff; }
+
+.gestor-body { max-width: 860px; margin: 0 auto; padding: 2rem 1rem 5rem; }
+
+.g-section { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 1rem; overflow: hidden; box-shadow: var(--shadow); }
+.g-section-header { background: var(--blue); padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; }
+.g-section-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.8); }
+.g-section-body { padding: 1.25rem 1.5rem; }
+
+.g-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.g-field { }
+.g-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: var(--gray); margin-bottom: 3px; }
+.g-value { font-size: 13px; color: var(--dark); line-height: 1.5; }
+.g-value-long { font-size: 13px; color: var(--dark); line-height: 1.7; white-space: pre-wrap; }
+
+.g-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+.g-tag { font-size: 11px; background: var(--blue-l); border: 1px solid #C5DDF0; border-radius: 4px; padding: 2px 8px; color: var(--blue); }
+
+.g-divider { height: 1px; background: var(--border); margin: 1rem 0; }
+
+/* ── AI ANALYSIS ── */
+.ai-box { background: var(--dark); border-radius: var(--radius); overflow: hidden; margin-bottom: 1rem; }
+.ai-header { padding: 14px 20px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.ai-dot { width: 8px; height: 8px; background: var(--yellow); border-radius: 50%; animation: pulse 1.5s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+.ai-title { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.8); text-transform: uppercase; letter-spacing: 0.1em; font-family: var(--mono); }
+.ai-body { padding: 1.5rem; }
+.ai-loading { text-align: center; padding: 2rem; }
+.ai-spinner { width: 32px; height: 32px; border: 3px solid rgba(255,255,255,0.1); border-top-color: var(--yellow); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 12px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.ai-loading-text { font-size: 13px; color: rgba(255,255,255,0.5); font-family: var(--mono); }
+
+.ai-decision { border-radius: 8px; padding: 14px 18px; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 12px; }
+.ai-decision-go { background: rgba(27,122,58,0.2); border: 1px solid rgba(27,122,58,0.4); }
+.ai-decision-atencao { background: rgba(232,160,32,0.2); border: 1px solid rgba(232,160,32,0.4); }
+.ai-decision-nogo { background: rgba(183,28,28,0.2); border: 1px solid rgba(183,28,28,0.4); }
+.ai-decision-icon { font-size: 24px; flex-shrink: 0; }
+.ai-decision-label { font-size: 18px; font-weight: 700; }
+.ai-decision-sub { font-size: 12px; opacity: 0.7; margin-top: 2px; }
+.go-color { color: #4CAF50; }
+.atencao-color { color: var(--yellow); }
+.nogo-color { color: #EF5350; }
+
+.ai-insights { display: flex; flex-direction: column; gap: 10px; }
+.ai-insight { border-radius: 8px; padding: 12px 14px; }
+.ai-insight-pos { background: rgba(27,122,58,0.1); border: 1px solid rgba(27,122,58,0.2); }
+.ai-insight-neg { background: rgba(183,28,28,0.1); border: 1px solid rgba(183,28,28,0.2); }
+.ai-insight-warn { background: rgba(232,160,32,0.1); border: 1px solid rgba(232,160,32,0.2); }
+.ai-insight-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; font-family: var(--mono); }
+.ai-insight-pos .ai-insight-label { color: #4CAF50; }
+.ai-insight-neg .ai-insight-label { color: #EF5350; }
+.ai-insight-warn .ai-insight-label { color: var(--yellow); }
+.ai-insight-text { font-size: 13px; color: rgba(255,255,255,0.85); line-height: 1.6; }
+
+.ai-score-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 1.25rem; }
+.ai-score-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px; text-align: center; }
+.ai-score-num { font-size: 26px; font-weight: 700; font-family: var(--mono); margin-bottom: 4px; }
+.ai-score-lbl { font-size: 10px; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* ── GESTOR LOGIN ── */
+.login-overlay { position: fixed; inset: 0; background: rgba(13,31,45,0.95); display: flex; align-items: center; justify-content: center; z-index: 200; }
+.login-card { background: var(--white); border-radius: 16px; padding: 2.5rem; max-width: 380px; width: 100%; margin: 1rem; }
+.login-logo { font-size: 18px; font-weight: 700; color: var(--blue); font-family: var(--mono); margin-bottom: 4px; }
+.login-sub { font-size: 12px; color: var(--gray); margin-bottom: 1.5rem; }
+.login-title { font-size: 16px; font-weight: 600; color: var(--dark); margin-bottom: 1.25rem; }
+.login-input { width: 100%; padding: 12px 14px; font-size: 14px; font-family: var(--font); border: 1.5px solid var(--border); border-radius: 8px; outline: none; margin-bottom: 12px; }
+.login-input:focus { border-color: var(--blue); }
+.login-btn { width: 100%; background: var(--blue); color: #fff; border: none; border-radius: 8px; padding: 12px; font-size: 14px; font-weight: 700; font-family: var(--font); cursor: pointer; margin-bottom: 10px; }
+.login-btn:hover { background: var(--blue-d); }
+.login-cancel { width: 100%; background: none; border: 1px solid var(--border); border-radius: 8px; padding: 10px; font-size: 13px; color: var(--gray); font-family: var(--font); cursor: pointer; }
+.login-error { font-size: 12px; color: var(--red); margin-bottom: 10px; display: none; }
+
+/* ── GESTOR SELECTOR ── */
+.candidate-selector { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
+.selector-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: var(--gray); margin-bottom: 8px; }
+.candidate-list { display: flex; flex-direction: column; gap: 6px; max-height: 300px; overflow-y: auto; }
+.candidate-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 8px; cursor: pointer; transition: all 0.15s; }
+.candidate-item:hover { border-color: var(--blue); background: var(--blue-l); }
+.candidate-item.selected { border-color: var(--blue); background: var(--blue-l); }
+.candidate-name { font-size: 14px; font-weight: 500; color: var(--dark); }
+.candidate-meta { font-size: 11px; color: var(--gray); font-family: var(--mono); }
+.no-candidates { text-align: center; padding: 2rem; color: var(--gray); font-size: 13px; }
+
+/* ── PRINT ── */
+.gestor-actions { display: flex; gap: 10px; margin-bottom: 1.5rem; }
+.action-btn { flex: 1; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: 700; font-family: var(--font); cursor: pointer; border: none; transition: all 0.2s; }
+.action-btn-primary { background: var(--blue); color: #fff; }
+.action-btn-primary:hover { background: var(--blue-d); }
+.action-btn-secondary { background: var(--white); color: var(--blue); border: 1.5px solid var(--blue); }
+.action-btn-secondary:hover { background: var(--blue-l); }
+
+@media print {
+  body { background: #fff; }
+  #form-view, #success-view, .gestor-header, .gestor-actions, .candidate-selector, .login-overlay { display: none !important; }
+  #gestor-view.active { display: block !important; }
+  .ai-box { background: #1a1a2e !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+@media (max-width: 500px) {
+  .row2, .row3, .check-grid { grid-template-columns: 1fr; }
+  .g-grid { grid-template-columns: 1fr; }
+  .ai-score-row { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════
+     FORMULÁRIO
+═══════════════════════════════════ -->
+<!-- Botão gestor fixo no topo -->
+<div id="gestor-topbar" style="position:fixed;top:14px;right:16px;z-index:999;">
+  <button onclick="abrirLoginGestor()" style="
+    background:rgba(13,31,45,0.85);
+    color:rgba(255,255,255,0.7);
+    border:1px solid rgba(255,255,255,0.12);
+    border-radius:20px;
+    padding:7px 14px;
+    font-size:11px;
+    font-weight:600;
+    font-family:var(--font);
+    cursor:pointer;
+    letter-spacing:0.05em;
+    backdrop-filter:blur(8px);
+    transition:all 0.2s;
+  " onmouseover="this.style.color='#fff';this.style.borderColor='rgba(232,160,32,0.5)'"
+     onmouseout="this.style.color='rgba(255,255,255,0.7)';this.style.borderColor='rgba(255,255,255,0.12)'">
+    ⚡ Gestor
+  </button>
+</div>
+
+<div id="form-view" class="view active">
+<div style="padding:0 1rem">
+
+  <div class="page-header">
+    <div class="ph-logo-bar">
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60'%3E%3Ctext y='45' font-size='40' font-family='Arial' font-weight='bold' fill='%231068A8'%3EW-Energy%3C/text%3E%3C/svg%3E" alt="W-Energy"/>
+    </div>
+    <div class="ph-body">
+      <div class="ph-label">RH Operacional</div>
+      <div class="ph-title">Ficha de Candidatura<br>Técnico de Campo</div>
+      <div class="ph-sub">Preencha com atenção. Informações incompletas resultam em eliminação automática.</div>
+      <div class="ph-warn">⚠ Campos marcados com * são obrigatórios. As 3 perguntas do Bloco 6 são eliminatórias.</div>
+    </div>
+  </div>
+
+  <div class="form-body">
+
+    <!-- BLOCO 1 -->
+    <div class="block">
+      <div class="block-head"><div class="block-num">1</div><div class="block-title">Identificação pessoal</div></div>
+      <div class="field"><label class="lbl req">Nome completo</label><input type="text" id="nome" placeholder="Seu nome completo"/></div>
+      <div class="row3">
+        <div class="field"><label class="lbl req">Idade</label><input type="number" id="idade" placeholder="Ex: 32" min="18" max="70"/></div>
+        <div class="field" style="grid-column:span 2"><label class="lbl req">Telefone / WhatsApp</label><input type="tel" id="tel" placeholder="(11) 99999-9999"/></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label class="lbl req">Bairro</label><input type="text" id="bairro" placeholder="Seu bairro"/></div>
+        <div class="field"><label class="lbl req">Cidade</label><input type="text" id="cidade" placeholder="Sua cidade"/></div>
+      </div>
+      <div class="field">
+        <label class="lbl req">Como ficou sabendo da vaga?</label>
+        <select id="como_soube">
+          <option value="">Selecione</option>
+          <option>Instagram / Facebook</option><option>Indicação de conhecido</option>
+          <option>WhatsApp</option><option>Site da empresa</option><option>Outro</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- BLOCO 2 -->
+    <div class="block">
+      <div class="block-head"><div class="block-num">2</div><div class="block-title">Experiência em hidráulica</div></div>
+      <div class="field">
+        <label class="lbl req">Tem experiência com hidráulica?</label>
+        <div class="radio-row">
+          <label class="radio-pill"><input type="radio" name="exp_hidro" value="Sim"/> Sim</label>
+          <label class="radio-pill"><input type="radio" name="exp_hidro" value="Não"/> Não</label>
+          <label class="radio-pill"><input type="radio" name="exp_hidro" value="Pouco conhecimento"/> Tenho pouco conhecimento</label>
+        </div>
+      </div>
+      <div class="field">
+        <label class="lbl req">Anos de experiência na área técnica</label>
+        <select id="anos_exp">
+          <option value="">Selecione</option>
+          <option>Menos de 1 ano</option><option>1 a 2 anos</option>
+          <option>3 a 5 anos</option><option>6 a 10 anos</option><option>Mais de 10 anos</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="lbl req">Quais serviços já executou?</label>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:6px">
+          <div>
+            <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--blue);margin-bottom:6px;padding:4px 10px;background:var(--blue-l);border-radius:6px">Rede Hidráulica</div>
+            <div class="check-grid">
+              <label class="check-item"><input type="checkbox" name="servicos" value="Encanamento residencial"/> Encanamento residencial</label>
+              <label class="check-item"><input type="checkbox" name="servicos" value="Encanamento predial"/> Encanamento predial</label>
+              <label class="check-item"><input type="checkbox" name="servicos" value="Encanamento industrial"/> Encanamento industrial</label>
+              <label class="check-item"><input type="checkbox" name="servicos" value="Troca de tubulação"/> Troca de tubulação</label>
+              <label class="check-item"><input type="checkbox" name="servicos" value="PPR / cobre / PVC"/> PPR / cobre / PVC</label>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--blue);margin-bottom:6px;padding:4px 10px;background:var(--blue-l);border-radius:6px">Diagnóstico e Perdas</div>
+            <div class="check-grid">
+              <label class="check-item"><input type="checkbox" name="servicos" value="Caça-vazamento"/> Caça-vazamento</label>
+              <label class="check-item"><input type="checkbox" name="servicos" value="Vazamentos ocultos"/> Vazamentos ocultos</label>
+              <label class="check-item"><input type="checkbox" name="servicos" value="Uso de geofone"/> Uso de geofone</label>
+              <label class="check-item"><input type="checkbox" name="servicos" value="Teste de estanqueidade"/> Teste de estanqueidade</label>
+              <label class="check-item"><input type="checkbox" name="servicos" value="Eficiência hídrica"/> Eficiência hídrica</label>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--blue);margin-bottom:6px;padding:4px 10px;background:var(--blue-l);border-radius:6px">Controle Hidráulico</div>
+            <div class="check-grid">
+              <label class="check-item"><input type="checkbox" name="servicos" value="Instalação de hidrômetro"/> Instalação de hidrômetro</label>
+              <label class="check-item"><input type="checkbox" name="servicos" value="Ajuste de pressão da água"/> Ajuste de pressão</label>
+              <label class="check-item"><input type="checkbox" name="servicos" value="Registros e válvulas"/> Registros e válvulas</label>
+              <label class="check-item"><input type="checkbox" name="servicos" value="Boias e controle de nível"/> Boias e nível</label>
+              <label class="check-item"><input type="checkbox" name="servicos" value="Bombas d'água"/> Bombas d'água</label>
+              <label class="check-item"><input type="checkbox" name="servicos" value="Caixa d'água e cisternas"/> Caixa d'água e cisternas</label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <label class="lbl req">Descreva o que fazia no dia a dia no último emprego técnico</label>
+        <textarea id="dia_a_dia" rows="4" placeholder="Seja específico. Mínimo 3 linhas."></textarea>
+        <div class="hint">Respostas genéricas = eliminação automática.</div>
+      </div>
+      <div class="field">
+        <label class="lbl">Já trabalhou com detecção de vazamento? Como era o processo?</label>
+        <textarea id="vazamento" rows="3" placeholder="Se não, escreva 'Não'. Se sim, explique."></textarea>
+      </div>
+    </div>
+
+    <!-- BLOCO 3 -->
+    <div class="block">
+      <div class="block-head"><div class="block-num">3</div><div class="block-title">Histórico profissional</div></div>
+      <div id="empresas-container"></div>
+      <button type="button" onclick="adicionarEmpresa()" style="width:100%;padding:10px;background:var(--blue-l);color:var(--blue);border:1.5px dashed #A0C4E0;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font);margin-top:4px">+ Adicionar outra empresa</button>
+      <div class="divider"></div>
+      <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.07em;color:var(--gray);margin-bottom:10px">Referência principal</div>
+      <div class="row2">
+        <div class="field"><label class="lbl req">Nome do RH ou supervisor</label><input type="text" id="ref_nome" placeholder="Nome completo"/></div>
+        <div class="field"><label class="lbl req">Telefone da referência</label><input type="tel" id="ref_tel" placeholder="(11) 99999-9999"/></div>
+      </div>
+      <div class="hint">Essa referência será contatada.</div>
+    </div>
+
+    <!-- BLOCO 4 -->
+    <div class="block">
+      <div class="block-head"><div class="block-num">4</div><div class="block-title">Formação e cursos</div></div>
+      <div class="field">
+        <label class="lbl req">Escolaridade</label>
+        <select id="escolaridade">
+          <option value="">Selecione</option>
+          <option>Fundamental incompleto</option><option>Fundamental completo</option>
+          <option>Médio incompleto</option><option>Médio completo</option>
+          <option>Técnico</option><option>Superior incompleto</option><option>Superior completo</option>
+        </select>
+      </div>
+      <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.07em;color:var(--gray);margin:12px 0 8px">Cursos e certificações</div>
+      <div id="cursos-container"></div>
+      <button type="button" onclick="adicionarCurso()" style="width:100%;padding:10px;background:var(--blue-l);color:var(--blue);border:1.5px dashed #A0C4E0;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font);margin-top:4px">+ Adicionar curso ou certificação</button>
+    </div>
+
+    <!-- BLOCO 5 -->
+    <div class="block">
+      <div class="block-head"><div class="block-num">5</div><div class="block-title">Disponibilidade e condições</div></div>
+      <div class="field">
+        <label class="lbl req">Possui CNH?</label>
+        <div class="radio-row">
+          <label class="radio-pill"><input type="radio" name="cnh" value="Não"/> Não</label>
+          <label class="radio-pill"><input type="radio" name="cnh" value="Cat. A (moto)"/> Cat. A — moto</label>
+          <label class="radio-pill"><input type="radio" name="cnh" value="Cat. B (carro)"/> Cat. B — carro</label>
+          <label class="radio-pill"><input type="radio" name="cnh" value="Cat. AB"/> Cat. AB</label>
+        </div>
+      </div>
+      <div class="field">
+        <label class="lbl">Veículo próprio</label>
+        <div class="radio-row">
+          <label class="radio-pill"><input type="checkbox" name="veiculo" value="Moto"/> Moto</label>
+          <label class="radio-pill"><input type="checkbox" name="veiculo" value="Carro"/> Carro</label>
+          <label class="radio-pill"><input type="checkbox" name="veiculo" value="Nenhum"/> Nenhum</label>
+        </div>
+      </div>
+      <div class="field">
+        <label class="lbl req">Disponibilidade</label>
+        <div class="radio-row">
+          <label class="radio-pill"><input type="checkbox" name="disp" value="Horário comercial"/> Horário comercial</label>
+          <label class="radio-pill"><input type="checkbox" name="disp" value="Horário flexível"/> Horário flexível</label>
+          <label class="radio-pill"><input type="checkbox" name="disp" value="Finais de semana"/> Finais de semana</label>
+          <label class="radio-pill"><input type="checkbox" name="disp" value="Viagens"/> Viagens</label>
+        </div>
+      </div>
+      <div class="field"><label class="lbl req">Pretensão salarial (R$)</label><input type="text" id="pretensao" placeholder="Ex: R$ 2.500" style="max-width:180px"/></div>
+    </div>
+
+
+
+  </div><!-- /form-body -->
+
+  <div class="submit-wrap">
+    <button class="submit-btn" onclick="enviarCandidatura()">Enviar candidatura</button>
+    <div class="submit-note">Ao enviar, você confirma que todas as informações são verdadeiras.</div>
+  </div>
+
+</div>
+</div><!-- /form-view -->
+
+<!-- ═══════════════════════════════════
+     SUCCESS VIEW
+═══════════════════════════════════ -->
+<div id="success-view" class="view">
+  <div class="success-card">
+    <div class="success-icon">✅</div>
+    <div class="success-title">Candidatura enviada!</div>
+    <p class="success-sub">Obrigado, <strong id="success-nome"></strong>. Seus dados foram registrados com sucesso. A W-Energy entrará em contato em até 3 dias úteis.</p>
+    <div class="success-id" id="success-id"></div>
+    <button class="print-btn" onclick="verFichaImpressao()">Imprimir minha ficha / Salvar PDF</button>
+    <div class="hint" style="margin-top:6px">Imprima e leve para a entrevista presencial.</div>
+    <span class="gestor-link" onclick="abrirLoginGestor()">Acesso gestor →</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     LOGIN GESTOR
+═══════════════════════════════════ -->
+<div class="login-overlay" id="login-overlay" style="display:none">
+  <div class="login-card">
+    <div class="login-logo">W-ENERGY</div>
+    <div class="login-sub">RH Operacional · Área Restrita</div>
+    <div class="login-title">Acesso do gestor</div>
+    <div class="login-error" id="login-error">Senha incorreta.</div>
+    <input type="password" class="login-input" id="login-senha" placeholder="Senha de acesso" onkeydown="if(event.key==='Enter')fazerLogin()"/>
+    <button class="login-btn" onclick="fazerLogin()">Entrar</button>
+    <button class="login-cancel" onclick="fecharLogin()">Cancelar</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     GESTOR VIEW
+═══════════════════════════════════ -->
+<div id="gestor-view" class="view">
+  <div class="gestor-header">
+    <div class="gestor-header-left">
+      <div class="gestor-logo">W-ENERGY</div>
+      <div class="gestor-badge">Área do Gestor</div>
+    </div>
+    <div class="gestor-back" onclick="voltarInicio()">← Sair</div>
+  </div>
+
+  <div class="gestor-body">
+
+    <!-- Seletor de candidato -->
+    <div class="candidate-selector">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><div class="selector-label" style="margin-bottom:0">Selecione o candidato para análise</div><button onclick="renderCandidateList()" style="background:var(--blue-l);color:var(--blue);border:1px solid var(--border);border-radius:6px;padding:5px 12px;font-size:11px;font-weight:600;cursor:pointer;font-family:var(--font)">Atualizar</button></div>
+      <div class="candidate-list" id="candidate-list">
+        <div class="no-candidates">Nenhum candidato registrado nesta sessão.</div>
+      </div>
+    </div>
+
+    <!-- Conteúdo do candidato selecionado -->
+    <div id="gestor-content" style="display:none">
+
+      <div class="gestor-actions">
+        <button class="action-btn action-btn-primary" onclick="window.print()">🖨 Imprimir ficha completa</button>
+        <button class="action-btn action-btn-secondary" onclick="analisarCandidato()">🤖 Reanalisar com IA</button>
+      </div>
+
+      <!-- AI ANALYSIS -->
+      <div class="ai-box">
+        <div class="ai-header">
+          <div class="ai-dot"></div>
+          <div class="ai-title">Análise IA — W-Energy RH</div>
+        </div>
+        <div class="ai-body" id="ai-body">
+          <div class="ai-loading">
+            <div class="ai-spinner"></div>
+            <div class="ai-loading-text">Analisando perfil do candidato...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FICHA COMPLETA -->
+      <div class="g-section">
+        <div class="g-section-header"><div class="g-section-title">01 · Identificação pessoal</div></div>
+        <div class="g-section-body">
+          <div class="g-grid">
+            <div class="g-field"><div class="g-label">Nome</div><div class="g-value" id="g-nome">—</div></div>
+            <div class="g-field"><div class="g-label">Idade</div><div class="g-value" id="g-idade">—</div></div>
+            <div class="g-field"><div class="g-label">WhatsApp</div><div class="g-value" id="g-tel">—</div></div>
+            <div class="g-field"><div class="g-label">Bairro / Cidade</div><div class="g-value" id="g-local">—</div></div>
+            <div class="g-field"><div class="g-label">Como soube</div><div class="g-value" id="g-soube">—</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="g-section">
+        <div class="g-section-header"><div class="g-section-title">02 · Experiência em hidráulica</div></div>
+        <div class="g-section-body">
+          <div class="g-grid">
+            <div class="g-field"><div class="g-label">Tem experiência?</div><div class="g-value" id="g-exp">—</div></div>
+            <div class="g-field"><div class="g-label">Anos</div><div class="g-value" id="g-anos">—</div></div>
+          </div>
+          <div class="g-divider"></div>
+          <div class="g-field"><div class="g-label">Serviços executados</div><div class="g-tags" id="g-servicos"></div></div>
+          <div class="g-divider"></div>
+          <div class="g-field"><div class="g-label">Dia a dia no último emprego técnico</div><div class="g-value-long" id="g-dia">—</div></div>
+          <div class="g-divider"></div>
+          <div class="g-field"><div class="g-label">Detecção de vazamento</div><div class="g-value-long" id="g-vaz">—</div></div>
+        </div>
+      </div>
+
+      <div class="g-section">
+        <div class="g-section-header"><div class="g-section-title">03 · Histórico profissional</div></div>
+        <div class="g-section-body">
+          <div class="g-grid">
+            <div class="g-field"><div class="g-label">Última empresa</div><div class="g-value" id="g-empresa">—</div></div>
+            <div class="g-field"><div class="g-label">Cargo</div><div class="g-value" id="g-cargo">—</div></div>
+            <div class="g-field"><div class="g-label">Período</div><div class="g-value" id="g-periodo">—</div></div>
+            <div class="g-field"><div class="g-label">Referência</div><div class="g-value" id="g-ref">—</div></div>
+          </div>
+          <div class="g-divider"></div>
+          <div class="g-field"><div class="g-label">Motivo da saída</div><div class="g-value-long" id="g-motivo">—</div></div>
+        </div>
+      </div>
+
+      <div class="g-section">
+        <div class="g-section-header"><div class="g-section-title">04 · Formação · 05 · Disponibilidade</div></div>
+        <div class="g-section-body">
+          <div class="g-grid">
+            <div class="g-field"><div class="g-label">Escolaridade</div><div class="g-value" id="g-esc">—</div></div>
+            <div class="g-field"><div class="g-label">CNH</div><div class="g-value" id="g-cnh">—</div></div>
+            <div class="g-field"><div class="g-label">Veículo</div><div class="g-value" id="g-veiculo">—</div></div>
+            <div class="g-field"><div class="g-label">Pretensão</div><div class="g-value" id="g-pretensao">—</div></div>
+          </div>
+          <div class="g-divider"></div>
+          <div class="g-field"><div class="g-label">Cursos</div><div class="g-value-long" id="g-cursos">—</div></div>
+          <div class="g-field" style="margin-top:8px"><div class="g-label">Disponibilidade</div><div class="g-value" id="g-disp">—</div></div>
+        </div>
+      </div>
+
+      <div class="g-section">
+        <div class="g-section-header" style="background:var(--dark)"><div class="g-section-title">06 · Respostas comportamentais</div></div>
+        <div class="g-section-body">
+          <div class="g-field">
+            <div class="g-label" style="color:var(--blue)">Q1 — Falha técnica em campo</div>
+            <div class="g-value-long" id="g-q1">—</div>
+          </div>
+          <div class="g-divider"></div>
+          <div class="g-field">
+            <div class="g-label" style="color:var(--blue)">Q2 — Situação mais difícil</div>
+            <div class="g-value-long" id="g-q2">—</div>
+          </div>
+          <div class="g-divider"></div>
+          <div class="g-field">
+            <div class="g-label" style="color:var(--blue)">Q3 — Por que saiu</div>
+            <div class="g-value-long" id="g-q3">—</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /gestor-content -->
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     PRINT VIEW (ficha candidato)
+═══════════════════════════════════ -->
+<div id="print-view" style="display:none">
+  <div id="print-content"></div>
+</div>
+
+<script>
+
+// ════════════════════════════════════════════
+// DYNAMIC FIELDS — Empresas e Cursos
+// ════════════════════════════════════════════
+var empresaCount = 0;
+var cursoCount = 0;
+
+function adicionarEmpresa(dados) {
+  empresaCount++;
+  var n = empresaCount;
+  var d = dados || {};
+  var container = document.getElementById('empresas-container');
+  if (!container) return;
+  var div = document.createElement('div');
+  div.id = 'empresa-bloco-' + n;
+  div.style.cssText = 'border:1.5px solid #E2ECF4;border-radius:10px;padding:14px;margin-bottom:10px;background:#F0F6FB;position:relative';
+  var removeBtn = n > 1 ? '<button type="button" onclick="removerEmpresa(' + n + ')" style="background:none;border:none;color:#64748B;cursor:pointer;font-size:20px;line-height:1;padding:0;position:absolute;top:12px;right:12px">&times;</button>' : '';
+  div.innerHTML = removeBtn +
+    '<div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#1068A8;margin-bottom:12px">Empresa ' + n + '</div>' +
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px">' +
+      '<div><label style="display:block;font-size:11px;font-weight:600;color:#64748B;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:5px">' + (n===1?'Empresa *':'Empresa') + '</label><input type="text" id="emp_empresa_' + n + '" placeholder="Nome da empresa" style="width:100%;padding:10px 12px;font-size:14px;border:1.5px solid #E2ECF4;border-radius:8px;background:#fff;font-family:inherit;outline:none" value="' + (d.empresa||'') + '"/></div>' +
+      '<div><label style="display:block;font-size:11px;font-weight:600;color:#64748B;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:5px">Cargo</label><input type="text" id="emp_cargo_' + n + '" placeholder="Ex: Encanador" style="width:100%;padding:10px 12px;font-size:14px;border:1.5px solid #E2ECF4;border-radius:8px;background:#fff;font-family:inherit;outline:none" value="' + (d.cargo||'') + '"/></div>' +
+    '</div>' +
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px">' +
+      '<div><label style="display:block;font-size:11px;font-weight:600;color:#64748B;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:5px">Entrada</label><input type="text" id="emp_entrada_' + n + '" placeholder="Ex: 03/2021" style="width:100%;padding:10px 12px;font-size:14px;border:1.5px solid #E2ECF4;border-radius:8px;background:#fff;font-family:inherit;outline:none" value="' + (d.entrada||'') + '"/></div>' +
+      '<div><label style="display:block;font-size:11px;font-weight:600;color:#64748B;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:5px">Sa&#237;da</label><input type="text" id="emp_saida_' + n + '" placeholder="Ex: 01/2024 ou Atual" style="width:100%;padding:10px 12px;font-size:14px;border:1.5px solid #E2ECF4;border-radius:8px;background:#fff;font-family:inherit;outline:none" value="' + (d.saida||'') + '"/></div>' +
+    '</div>' +
+    '<div><label style="display:block;font-size:11px;font-weight:600;color:#64748B;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:5px">Motivo da sa&#237;da</label><textarea id="emp_motivo_' + n + '" rows="2" placeholder="Por que saiu ou est&#225; saindo?" style="width:100%;padding:10px 12px;font-size:14px;border:1.5px solid #E2ECF4;border-radius:8px;background:#fff;font-family:inherit;outline:none;resize:vertical">' + (d.motivo||'') + '</textarea></div>';
+  container.appendChild(div);
+}
+
+function removerEmpresa(n) {
+  var el = document.getElementById('empresa-bloco-' + n);
+  if (el) el.remove();
+}
+
+function adicionarCurso() {
+  cursoCount++;
+  var n = cursoCount;
+  var container = document.getElementById('cursos-container');
+  if (!container) return;
+  var div = document.createElement('div');
+  div.id = 'curso-bloco-' + n;
+  div.style.cssText = 'display:flex;align-items:center;gap:8px;margin-bottom:8px';
+  div.innerHTML =
+    '<input type="text" id="curso_nome_' + n + '" placeholder="Ex: Encanador predial — SENAI 2019" style="flex:1;padding:10px 12px;font-size:14px;border:1.5px solid #E2ECF4;border-radius:8px;background:#F0F6FB;font-family:inherit;outline:none"/>' +
+    (n > 1 ? '<button type="button" onclick="removerCurso(' + n + ')" style="background:none;border:1px solid #E2ECF4;border-radius:6px;color:#64748B;cursor:pointer;font-size:18px;width:36px;height:36px;flex-shrink:0">&times;</button>' : '');
+  container.appendChild(div);
+}
+
+function removerCurso(n) {
+  var el = document.getElementById('curso-bloco-' + n);
+  if (el) el.remove();
+}
+
+function coletarEmpresas() {
+  var result = [];
+  for (var i = 1; i <= empresaCount; i++) {
+    var empEl = document.getElementById('emp_empresa_' + i);
+    if (!empEl || !empEl.value.trim()) continue;
+    result.push({
+      empresa: empEl.value.trim(),
+      cargo: (document.getElementById('emp_cargo_' + i) || {value:''}).value,
+      entrada: (document.getElementById('emp_entrada_' + i) || {value:''}).value,
+      saida: (document.getElementById('emp_saida_' + i) || {value:''}).value,
+      motivo: (document.getElementById('emp_motivo_' + i) || {value:''}).value
+    });
+  }
+  return result;
+}
+
+function coletarCursos() {
+  var result = [];
+  for (var i = 1; i <= cursoCount; i++) {
+    var el = document.getElementById('curso_nome_' + i);
+    if (el && el.value.trim()) result.push(el.value.trim());
+  }
+  return result;
+}
+
+// Init automático
+window.addEventListener('load', function() {
+  adicionarEmpresa();
+  adicionarCurso();
+});
+
+// ════════════════════════════════════════════
+// CONFIG
+// ════════════════════════════════════════════
+const SCRIPT_URL  = "https://script.google.com/macros/s/AKfycby39uvBIOy_pWgqEPpREWrpdtdqJMD93d-po6G0bPdTz9k4lGe81TfD_-Q8zDHRwUpg/exec";
+const GESTOR_PASS = "wenergy2024";
+
+// ════════════════════════════════════════════
+// ESTADO
+// ════════════════════════════════════════════
+let candidatos = JSON.parse(localStorage.getItem('wenergy_candidatos') || '[]');
+let candidatoAtual = null;
+
+// ════════════════════════════════════════════
+// HELPERS
+// ════════════════════════════════════════════
+function g(id) { return document.getElementById(id); }
+function val(id) { const el = g(id); return el ? el.value.trim() : ''; }
+function checkedVals(name) { return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(i => i.value); }
+function radioVal(name) { const el = document.querySelector(`input[name="${name}"]:checked`); return el ? el.value : ''; }
+function esc(s) { return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function showView(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  g(id).classList.add('active');
+}
+
+// ════════════════════════════════════════════
+// ENVIAR CANDIDATURA
+// ════════════════════════════════════════════
+async function enviarCandidatura() {
+  const nome = val('nome');
+  if (!nome) { alert('Preencha o nome completo.'); return; }
+  if (!val('tel')) { alert('Preencha o telefone.'); return; }
+  // triagem comportamental removida
+
+  const now = new Date();
+  const id = 'WE-' + now.getFullYear().toString().slice(-2) + String(now.getMonth()+1).padStart(2,'0') + '-' + String(Math.floor(Math.random()*9000)+1000);
+  const dateStr = now.toLocaleDateString('pt-BR') + ' ' + now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+
+    const empresas = coletarEmpresas();
+  const cursos = coletarCursos();
+  const primeiraEmp = empresas[0] || {};
+
+  const dados = {
+    id, data: dateStr,
+    nome, idade: val('idade'), tel: val('tel'),
+    bairro: val('bairro'), cidade: val('cidade'), como_soube: val('como_soube'),
+    exp_hidro: radioVal('exp_hidro'), anos_exp: val('anos_exp'),
+    servicos: checkedVals('servicos').join(', '),
+    dia_a_dia: val('dia_a_dia'), vazamento: val('vazamento'),
+    ultima_empresa: primeiraEmp.empresa || '',
+    cargo: primeiraEmp.cargo || '',
+    periodo: (primeiraEmp.entrada || '') + ' → ' + (primeiraEmp.saida || ''),
+    motivo_saida: primeiraEmp.motivo || '',
+    historico_completo: JSON.stringify(empresas),
+    ref_nome: val('ref_nome'), ref_tel: val('ref_tel'),
+    escolaridade: val('escolaridade'),
+    cursos: cursos.join(' | '),
+    cnh: radioVal('cnh'),
+    veiculo: checkedVals('veiculo').join(', '),
+    disponibilidade: checkedVals('disp').join(', '),
+    pretensao: val('pretensao'),
+    q1: '', q2: '', q3: ''
+  };
+
+  // Salva localmente
+  candidatos.push(dados);
+  localStorage.setItem('wenergy_candidatos', JSON.stringify(candidatos));
+
+  // Envia pro Supabase via Netlify Function
+  try {
+    const payload = {
+      ...dados,
+      empresas: coletarEmpresas(),
+      cursosArr: coletarCursos()
+    };
+    await fetch('/api/salvar-candidato', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify(payload)
+    });
+  } catch(e) { console.warn('Supabase:', e); }
+
+  // Sucesso
+  g('success-nome').textContent = nome;
+  g('success-id').textContent = 'ID: ' + id;
+  window._dadosEnviados = dados;
+  showView('success-view');
+}
+
+// ════════════════════════════════════════════
+// IMPRESSÃO FICHA CANDIDATO
+// ════════════════════════════════════════════
+function verFichaImpressao() {
+  const d = window._dadosEnviados;
+  if (!d) return;
+
+  const html = gerarHTMLFicha(d);
+  g('print-content').innerHTML = html;
+
+  // Print only the ficha
+  const original = document.body.innerHTML;
+  document.body.innerHTML = html;
+  window.print();
+  document.body.innerHTML = original;
+  location.reload();
+}
+
+function gerarHTMLFicha(d) {
+  return `
+  <style>
+    body { font-family: Arial, sans-serif; color: #1A1A1A; font-size: 11pt; margin: 0; padding: 20px; }
+    .header { border-bottom: 3px solid #1068A8; padding-bottom: 12px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: flex-start; }
+    .logo { font-size: 20px; font-weight: 800; color: #1068A8; }
+    .meta { text-align: right; font-size: 9pt; color: #888; }
+    .section-title { font-size: 9pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #fff; background: #1068A8; padding: 5px 10px; border-radius: 4px; margin: 16px 0 8px; display: inline-block; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
+    td { padding: 6px 10px; border: 1px solid #DDD; font-size: 10.5pt; }
+    td:first-child { background: #EEF4FB; font-weight: 700; color: #1068A8; width: 140px; font-size: 9pt; }
+    .q-label { font-size: 9pt; font-weight: 700; color: #1068A8; margin: 10px 0 4px; }
+    .q-text { font-size: 10.5pt; line-height: 1.6; border: 1px solid #DDD; padding: 8px 10px; border-radius: 4px; background: #FAFAFA; white-space: pre-wrap; }
+    .footer { margin-top: 24px; padding-top: 10px; border-top: 1px solid #DDD; font-size: 8pt; color: #888; display: flex; justify-content: space-between; }
+    .sig { border-top: 1px solid #333; width: 200px; padding-top: 4px; font-size: 8pt; color: #888; margin-top: 20px; }
+  </style>
+  <div class="header">
+    <div>
+      <div class="logo">W-Energy</div>
+      <div style="font-size:9pt;color:#888">RH Operacional · Ficha de Candidatura</div>
+    </div>
+    <div class="meta">
+      Técnico de Campo<br>${d.data}<br><strong>${d.id}</strong>
+    </div>
+  </div>
+
+  <div class="section-title">01 · Identificação</div>
+  <table>
+    <tr><td>Nome</td><td>${esc(d.nome)}</td></tr>
+    <tr><td>Idade</td><td>${esc(d.idade)} anos</td></tr>
+    <tr><td>WhatsApp</td><td>${esc(d.tel)}</td></tr>
+    <tr><td>Bairro / Cidade</td><td>${esc(d.bairro)} / ${esc(d.cidade)}</td></tr>
+    <tr><td>Como soube</td><td>${esc(d.como_soube)}</td></tr>
+  </table>
+
+  <div class="section-title">02 · Experiência</div>
+  <table>
+    <tr><td>Tem experiência?</td><td>${esc(d.exp_hidro)}</td></tr>
+    <tr><td>Anos</td><td>${esc(d.anos_exp)}</td></tr>
+    <tr><td>Serviços</td><td>${esc(d.servicos)}</td></tr>
+    <tr><td>CNH</td><td>${esc(d.cnh)}</td></tr>
+    <tr><td>Veículo</td><td>${esc(d.veiculo)}</td></tr>
+    <tr><td>Pretensão</td><td>${esc(d.pretensao)}</td></tr>
+  </table>
+  <div class="q-label">Dia a dia no último emprego técnico:</div>
+  <div class="q-text">${esc(d.dia_a_dia)}</div>
+
+  <div class="section-title">03 · Histórico profissional</div>
+  ${(() => {
+    try {
+      const emps = d.historico_completo ? JSON.parse(d.historico_completo) : [{empresa:d.ultima_empresa,cargo:d.cargo,entrada:'',saida:'',motivo:d.motivo_saida}];
+      return emps.map((e,i) => '<table style="margin-bottom:8px"><tr><td style="background:#EEF4FB;font-weight:700;font-size:9pt;color:#1068A8;width:140px;padding:5px 8px">Empresa ' + (i+1) + '</td><td style="padding:5px 8px">' + esc(e.empresa||'') + '</td></tr>' +
+        '<tr><td style="background:#EEF4FB;font-weight:700;font-size:9pt;color:#1068A8;padding:5px 8px">Cargo</td><td style="padding:5px 8px">' + esc(e.cargo||'') + '</td></tr>' +
+        '<tr><td style="background:#EEF4FB;font-weight:700;font-size:9pt;color:#1068A8;padding:5px 8px">Período</td><td style="padding:5px 8px">' + esc((e.entrada||'') + (e.saida?' → '+e.saida:'')) + '</td></tr>' +
+        '<tr><td style="background:#EEF4FB;font-weight:700;font-size:9pt;color:#1068A8;padding:5px 8px">Motivo saída</td><td style="padding:5px 8px">' + esc(e.motivo||'') + '</td></tr></table>').join('');
+    } catch(ex) { return '<table><tr><td>' + esc(d.ultima_empresa||'') + '</td></tr></table>'; }
+  })()}
+  <table><tr><td style="background:#EEF4FB;font-weight:700;font-size:9pt;color:#1068A8;width:140px;padding:5px 8px">Referência</td><td style="padding:5px 8px">${esc(d.ref_nome)} · ${esc(d.ref_tel)}</td></tr></table>
+
+  <div class="section-title">04 · Formação</div>
+  <table>
+    <tr><td>Escolaridade</td><td>${esc(d.escolaridade)}</td></tr>
+    <tr><td>Cursos</td><td>${esc(d.cursos)}</td></tr>
+  </table>
+
+
+
+  <div class="sig">Avaliador / Data</div>
+  <div class="footer">
+    <span>W-Energy · RH Operacional · Documento confidencial</span>
+    <span>${d.id}</span>
+  </div>`;
+}
+
+// ════════════════════════════════════════════
+// GESTOR LOGIN
+// ════════════════════════════════════════════
+function abrirLoginGestor() {
+  g('login-overlay').style.display = 'flex';
+  setTimeout(() => g('login-senha').focus(), 100);
+}
+
+function fecharLogin() {
+  g('login-overlay').style.display = 'none';
+  g('login-error').style.display = 'none';
+  g('login-senha').value = '';
+}
+
+function fazerLogin() {
+  if (g('login-senha').value === GESTOR_PASS) {
+    fecharLogin();
+    abrirGestor();
+  } else {
+    g('login-error').style.display = 'block';
+  }
+}
+
+function abrirGestor() {
+  showView('gestor-view');
+  renderCandidateList();
+  var tb = document.getElementById('gestor-topbar');
+  if(tb) tb.style.display='none';
+}
+
+function voltarInicio() {
+  showView('success-view');
+  candidatoAtual = null;
+  var tb = document.getElementById('gestor-topbar');
+  if(tb) tb.style.display='block';
+}
+
+// ════════════════════════════════════════════
+// LISTA DE CANDIDATOS
+// ════════════════════════════════════════════
+async function renderCandidateList() {
+  const list = g('candidate-list');
+  list.innerHTML = '<div class="no-candidates"><div style="margin-bottom:8px">Buscando candidatos...</div><small style="color:#aaa">Conectando ao Google Sheets</small></div>';
+  try {
+    const res = await fetch('/api/buscar-candidatos');
+    const data = await res.json();
+    if (data.candidatos && data.candidatos.length) {
+      candidatos = data.candidatos;
+      list.innerHTML = candidatos.map((c, i) => {
+        const statusBg = c.status_rh && c.status_rh.includes('APROVADO') ? '#E8F5E9' : c.status_rh && c.status_rh.includes('REPROVADO') ? '#FFEBEE' : '#F0F6FB';
+        const statusColor = c.status_rh && c.status_rh.includes('APROVADO') ? '#1B7A3A' : c.status_rh && c.status_rh.includes('REPROVADO') ? '#B71C1C' : '#1068A8';
+        const statusText = c.status_rh || 'Aguardando triagem';
+        const sel = (candidatoAtual && candidatoAtual.id === c.id) ? 'selected' : '';
+        return '<div class="candidate-item ' + sel + '" onclick="selecionarCandidato(' + i + ')">' +
+          '<div><div class="candidate-name">' + esc(c.nome) + '</div>' +
+          '<div class="candidate-meta">' + esc(c.cidade || '') + ' · ' + esc(c.data || '') + '</div></div>' +
+          '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">' +
+          '<div class="candidate-meta">' + esc(c.id) + '</div>' +
+          '<div style="font-size:10px;padding:2px 8px;border-radius:10px;font-weight:600;background:' + statusBg + ';color:' + statusColor + '">' + esc(statusText) + '</div>' +
+          '</div></div>';
+      }).join('');
+    } else {
+      list.innerHTML = '<div class="no-candidates">Nenhum candidato na planilha ainda.<br><small>Aguardando envio do formulario.</small></div>';
+    }
+  } catch(err) {
+    list.innerHTML = '<div class="no-candidates">Erro ao buscar candidatos.<br><small>Verifique se o Apps Script foi atualizado e reimplantado.</small><br><button onclick="renderCandidateList()" style="margin-top:10px;background:var(--blue);color:#fff;border:none;border-radius:6px;padding:6px 14px;cursor:pointer;font-size:12px">Tentar novamente</button></div>';
+    console.error('Sheets fetch error:', err);
+  }
+}
+
+function selecionarCandidato(idx) {
+  candidatoAtual = candidatos[idx];
+  renderCandidateList();
+  preencherFichaGestor(candidatoAtual);
+  g('gestor-content').style.display = 'block';
+  analisarCandidato();
+  g('gestor-content').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ════════════════════════════════════════════
+// PREENCHE FICHA NO GESTOR
+// ════════════════════════════════════════════
+function preencherFichaGestor(d) {
+  g('g-nome').textContent = d.nome || '—';
+  g('g-idade').textContent = d.idade ? d.idade + ' anos' : '—';
+  g('g-tel').textContent = d.tel || '—';
+  g('g-local').textContent = [d.bairro, d.cidade].filter(Boolean).join(' / ') || '—';
+  g('g-soube').textContent = d.como_soube || '—';
+  g('g-exp').textContent = d.exp_hidro || '—';
+  g('g-anos').textContent = d.anos_exp || '—';
+
+  const tagsEl = g('g-servicos');
+  tagsEl.innerHTML = '';
+  if (d.servicos) {
+    d.servicos.split(', ').filter(Boolean).forEach(s => {
+      const span = document.createElement('span');
+      span.className = 'g-tag'; span.textContent = s;
+      tagsEl.appendChild(span);
+    });
+  } else { tagsEl.textContent = '—'; }
+
+  g('g-dia').textContent = d.dia_a_dia || '—';
+  g('g-vaz').textContent = d.vazamento || '—';
+  // Empresas — usa array se disponível
+  const emp1 = d.empresas && d.empresas[0] ? d.empresas[0] : {empresa:d.ultima_empresa,cargo:d.cargo,entrada:'',saida:'',motivo:d.motivo_saida};
+  g('g-empresa').textContent = emp1.empresa || '—';
+  g('g-cargo').textContent = emp1.cargo || '—';
+  g('g-periodo').textContent = emp1.entrada ? emp1.entrada + ' → ' + (emp1.saida||'') : (d.periodo||'—');
+  g('g-ref').textContent = [d.ref_nome, d.ref_tel].filter(Boolean).join(' · ') || '—';
+  g('g-motivo').textContent = emp1.motivo || d.motivo_saida || '—';
+  g('g-esc').textContent = d.escolaridade || '—';
+  g('g-cnh').textContent = d.cnh || '—';
+  g('g-veiculo').textContent = d.veiculo || '—';
+  g('g-pretensao').textContent = d.pretensao || '—';
+  g('g-cursos').textContent = d.cursos || '—';
+  g('g-disp').textContent = d.disponibilidade || '—';
+  g('g-q1').textContent = d.q1 || '—';
+  g('g-q2').textContent = d.q2 || '—';
+  g('g-q3').textContent = d.q3 || '—';
+}
+
+// ════════════════════════════════════════════
+// ANÁLISE IA
+// ════════════════════════════════════════════
+async function analisarCandidato() {
+  if (!candidatoAtual) return;
+  const d = candidatoAtual;
+
+  g('ai-body').innerHTML = `
+    <div class="ai-loading">
+      <div class="ai-spinner"></div>
+      <div class="ai-loading-text">Analisando perfil de ${esc(d.nome)}...</div>
+    </div>`;
+
+  try {
+    const res = await fetch('/api/analisar-candidato', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        ...d,
+        empresa1: d.empresas && d.empresas[0] ? d.empresas[0].empresa : d.ultima_empresa,
+        cargo1:   d.empresas && d.empresas[0] ? d.empresas[0].cargo   : d.cargo,
+        entrada1: d.empresas && d.empresas[0] ? d.empresas[0].entrada  : '',
+        saida1:   d.empresas && d.empresas[0] ? d.empresas[0].saida    : '',
+        motivo1:  d.empresas && d.empresas[0] ? d.empresas[0].motivo   : d.motivo_saida,
+        empresa2: d.empresas && d.empresas[1] ? d.empresas[1].empresa : '',
+        cargo2:   d.empresas && d.empresas[1] ? d.empresas[1].cargo   : '',
+        entrada2: d.empresas && d.empresas[1] ? d.empresas[1].entrada  : '',
+        saida2:   d.empresas && d.empresas[1] ? d.empresas[1].saida    : '',
+        motivo2:  d.empresas && d.empresas[1] ? d.empresas[1].motivo   : '',
+        empresa3: d.empresas && d.empresas[2] ? d.empresas[2].empresa : '',
+        cargo3:   d.empresas && d.empresas[2] ? d.empresas[2].cargo   : '',
+        empresa3: d.empresas && d.empresas[2] ? d.empresas[2].empresa : '',
+        motivo3:  d.empresas && d.empresas[2] ? d.empresas[2].motivo   : '',
+      })
+    });
+
+    if (!res.ok) throw new Error('Erro HTTP ' + res.status);
+    const data = await res.json();
+    if (data.error) throw new Error(data.error);
+    renderAnalysis(data.analise, d.nome);
+
+  } catch(err) {
+    g('ai-body').innerHTML = `
+      <div style="color:rgba(255,255,255,0.5);font-size:13px;text-align:center;padding:1.5rem">
+        Erro ao conectar com a IA. Tente novamente.<br>
+        <small style="opacity:0.6">${esc(err.message)}</small><br>
+        <button onclick="analisarCandidato()" style="margin-top:10px;background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.2);border-radius:6px;padding:6px 14px;cursor:pointer;font-size:12px">Tentar novamente</button>
+      </div>`;
+  }
+}
+
+function renderAnalysis(a, nome) {
+  const decClass = a.decisao === 'GO' ? 'ai-decision-go' : a.decisao === 'ATENCAO' ? 'ai-decision-atencao' : 'ai-decision-nogo';
+  const decIcon  = a.decisao === 'GO' ? '✅' : a.decisao === 'ATENCAO' ? '⚠️' : '❌';
+  const decColor = a.decisao === 'GO' ? 'go-color' : a.decisao === 'ATENCAO' ? 'atencao-color' : 'nogo-color';
+  const decLabel = a.decisao === 'GO' ? 'GO — Avançar para próxima etapa' : a.decisao === 'ATENCAO' ? 'ATENÇÃO — Avaliar com cautela' : 'NO-GO — Não recomendado';
+
+  const scoreColor = s => s >= 7 ? '#4CAF50' : s >= 5 ? '#E8A020' : '#EF5350';
+
+  g('ai-body').innerHTML = `
+    <div class="ai-decision ${decClass}">
+      <div class="ai-decision-icon">${decIcon}</div>
+      <div>
+        <div class="ai-decision-label ${decColor}">${decLabel}</div>
+        <div class="ai-decision-sub">${esc(a.resumo)}</div>
+      </div>
+    </div>
+
+    <div class="ai-score-row">
+      <div class="ai-score-card">
+        <div class="ai-score-num" style="color:${scoreColor(a.score_experiencia)}">${a.score_experiencia}<span style="font-size:14px;opacity:0.4">/10</span></div>
+        <div class="ai-score-lbl">Experiência</div>
+      </div>
+      <div class="ai-score-card">
+        <div class="ai-score-num" style="color:${scoreColor(a.score_comportamental)}">${a.score_comportamental}<span style="font-size:14px;opacity:0.4">/10</span></div>
+        <div class="ai-score-lbl">Comportamental</div>
+      </div>
+      <div class="ai-score-card">
+        <div class="ai-score-num" style="color:${scoreColor(a.score_consistencia)}">${a.score_consistencia}<span style="font-size:14px;opacity:0.4">/10</span></div>
+        <div class="ai-score-lbl">Consistência</div>
+      </div>
+    </div>
+
+    <div class="ai-insights">
+      ${(a.pontos_positivos||[]).length ? `
+        <div class="ai-insight ai-insight-pos">
+          <div class="ai-insight-label">✓ Pontos positivos</div>
+          ${(a.pontos_positivos||[]).map(p => `<div class="ai-insight-text">· ${esc(p)}</div>`).join('')}
+        </div>` : ''}
+      ${(a.pontos_atencao||[]).length ? `
+        <div class="ai-insight ai-insight-warn">
+          <div class="ai-insight-label">⚠ Pontos de atenção</div>
+          ${(a.pontos_atencao||[]).map(p => `<div class="ai-insight-text">· ${esc(p)}</div>`).join('')}
+        </div>` : ''}
+      ${(a.alertas||[]).length ? `
+        <div class="ai-insight ai-insight-neg">
+          <div class="ai-insight-label">✕ Alertas</div>
+          ${(a.alertas||[]).map(p => `<div class="ai-insight-text">· ${esc(p)}</div>`).join('')}
+        </div>` : ''}
+      <div class="ai-insight" style="background:rgba(232,160,32,0.08);border:1px solid rgba(232,160,32,0.2)">
+        <div class="ai-insight-label" style="color:var(--yellow)">→ Próxima ação recomendada</div>
+        <div class="ai-insight-text">${esc(a.proxima_acao)}</div>
+      </div>
+    </div>`;
+}
+</script>
+</body>
+</html>
